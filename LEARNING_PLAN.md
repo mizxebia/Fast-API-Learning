@@ -130,9 +130,9 @@ Every review evaluates:
 - **Ticket:** Bootstrap the repo with `uv`, configure `ruff` + `mypy` + `pytest`, create `app/main.py` with `lifespan` and `/health/live`, verify interactive `/docs` (OpenAPI).
 - **Debug drill:** Explain ASGI vs WSGI and why `@app.on_event` was replaced by `lifespan`.
 - **Exit criteria:**
-  - [ ] `uv.lock` and `pyproject.toml` configured
-  - [ ] `uv run ruff check .` and `uv run pytest` pass
-  - [ ] `/health/live` returns `200 OK`
+  - [x] `uv.lock` and `pyproject.toml` configured
+  - [x] `uv run ruff check .` and `uv run pytest` pass
+  - [x] `/health/live` returns `200 OK`
 
 ### Module 1 — Routing, Pydantic v2 & Clean Config
 - **Market relevance:** Strict contracts and fail-fast configuration prevent runtime outages.
@@ -140,9 +140,9 @@ Every review evaluates:
 - **Ticket:** Build in-memory `documents` CRUD under `/api/v1/documents` with strict validation, pagination query params, and proper HTTP status codes (`201`, `204`, `404`, `422`).
 - **Debug drill:** Trigger a `422` vs `400` and inspect FastAPI's validation payload; test extra forbidden fields (`extra="forbid"`).
 - **Exit criteria:**
-  - [ ] Separate `Create`, `Update`, `Read` schemas (Pydantic v2)
-  - [ ] Settings loaded and validated via `pydantic-settings`
-  - [ ] Zero deprecated Pydantic v1 syntax
+  - [x] Separate `Create`, `Update`, `Read` schemas (Pydantic v2)
+  - [x] Settings loaded and validated via `pydantic-settings`
+  - [x] Zero deprecated Pydantic v1 syntax
 
 ### Module 2 — Dependency Injection, Middleware & Error Handling
 - **Market relevance:** Clean cross-cutting concerns keep large FastAPI codebases maintainable.
@@ -246,9 +246,9 @@ Use these short prompts with any AI model inside this repo:
 
 | Module | Topic | Status | Completed Date | Notes / Key Takeaways |
 | --- | --- | --- | --- | --- |
-| 0 | Modern Python Tooling (`uv`, `ruff`, `mypy`) & App Skeleton | Not Started | — | — |
-| 1 | Routing, Pydantic v2 & `pydantic-settings` | Not Started | — | — |
-| 2 | Dependency Injection, Middleware & Error Handling | Not Started | — | — |
+| 0 | Modern Python Tooling (`uv`, `ruff`, `mypy`) & App Skeleton | Completed | 2026-12-18 | Python 3.12.16 pinned via `uv`, `lifespan` + `create_app()`, `ruff`/`mypy --strict`/`pytest` green |
+| 1 | Routing, Pydantic v2 & `pydantic-settings` | Completed | 2026-12-19 | `pydantic-settings`, versioned `/api/v1/documents` CRUD, Pydantic v2 DTOs, 6/6 tests passing |
+| 2 | Dependency Injection, Middleware & Error Handling | In Progress | — | — |
 | 3 | Async PostgreSQL, SQLAlchemy 2.0 & Alembic | Not Started | — | — |
 | 4 | Auth (JWT + Argon2id), Security & RBAC | Not Started | — | — |
 | 5 | Automated Testing (`pytest` + `httpx`) | Not Started | — | — |
